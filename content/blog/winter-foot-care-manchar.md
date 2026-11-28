@@ -43,16 +43,16 @@ relatedPosts:
   - "winter-hair-care-manchar"
   - "facial-in-manchar-how-to-choose"
 faqs:
-  - question: "How can I check what grooming services are available at Aishwarya Beauty Parlour in Manchar?"
-    answer: "Aishwarya Beauty Parlour is situated at Shop No. B-5, Shet Ambalal Trust Complex, near the S.T. Bus Stand in Patilwada, Manchar (open daily 10:30 AM – 8:00 PM). Review our verified Services page online or message +91 95619 85045 on WhatsApp before visiting to confirm currently available grooming services and suitability."
-  - question: "Why do heels turn rough and dry faster during winter commutes and housework in Manchar?"
-    answer: "Cool dry winter breezes, walking barefoot indoors on cold floors, wearing open-backed chappals outdoors and washing with very hot water draw moisture out of the skin. Supportive closed footwear with clean cotton socks helps reduce heel friction and keeps daily moisturiser in place."
-  - question: "What is the simplest overnight routine to soften rough winter heels safely at home?"
-    answer: "Wash gently with lukewarm water and mild cleanser, pat dry carefully between the toes, and apply a suitable foot cream while the skin is slightly damp. At night, add a layer of petroleum jelly on clean intact heels with breathable cotton socks—avoid heavy creams between damp toes."
-  - question: "Should I scrub cracked heels or cut thick skin before a wedding or function in Manchar?"
-    answer: "No. Never use razors, blades or sharp tools to cut hard skin, and avoid aggressive scrubbing over open, painful or bleeding cracks. A salon pedicure is also cosmetic grooming rather than treatment for deep splits or infection. Stick to gentle daily moisturising before events, and consult a doctor if cracks hurt or bleed."
-  - question: "When should someone see a doctor instead of trying home care or salon grooming for winter feet?"
-    answer: "Seek medical advice promptly if cracks are deep, bleeding, very painful or not improving, or if you notice redness, warmth, swelling or discharge. Anyone with diabetes, poor circulation or reduced sensation should get medical guidance before soaking, filing or grooming their feet."
+  - question: "How can I check which grooming services are currently offered at Aishwarya Beauty Parlour in Manchar?"
+    answer: "Aishwarya Beauty Parlour is near the S.T. Bus Stand in Patilwada, Manchar (open daily 10:30 AM – 8:00 PM). Review our current Services page online or message +91 95619 85045 on WhatsApp before visiting to confirm available grooming options."
+  - question: "Why do feet get drier and heels turn rough in winter?"
+    answer: "Cold dry air, very hot showers and harsh soaps strip surface moisture, while pressure and friction from daily walking or open-backed footwear cause heel skin to thicken and split. Wearing supportive closed shoes with clean cotton socks helps protect heels and reduce friction."
+  - question: "What is a safe daily and overnight routine to soften dry winter heels?"
+    answer: "Wash gently with lukewarm water, dry carefully between the toes, and apply a suitable foot cream while the skin is still slightly damp. At night, sealing intact heels with a layer of petroleum jelly under breathable cotton socks helps hold in moisture—avoid putting heavy cream between damp toes."
+  - question: "Should I scrub cracked heels or cut thick skin with a blade, or get a pedicure to fix them?"
+    answer: "No. Never use a razor, blade or sharp tool to cut thick skin, and never scrub open, painful or bleeding cracks. A salon pedicure is also only cosmetic grooming—not a cure for deep splits, wounds or infections. Keep care gentle and let deep cracks be checked by a doctor."
+  - question: "When should I see a doctor for cracked heels or dry feet?"
+    answer: "Speak with a healthcare professional if cracks are deep, painful, bleeding or not improving, or if you see redness, warmth, swelling or discharge. Anyone with diabetes, poor circulation or reduced sensation should seek medical advice before soaking, filing or grooming their feet."
 ---
 
 Dry feet and rough heels can become more noticeable in winter. Socks and closed shoes may hide the problem, but they do not replace a regular care routine. The good news is that a thoughtful winter foot care habit with gentle washing, timely moisturising and suitable footwear can make everyday comfort easier.
