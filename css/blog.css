@@ -678,6 +678,17 @@
   margin: 0;
 }
 
+.direct-answer-text a {
+  color: var(--color-accent-blush-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.direct-answer-text a:hover {
+  color: var(--color-accent-gold-dark);
+}
+
 .article-meta-banner {
   display: flex;
   flex-wrap: wrap;

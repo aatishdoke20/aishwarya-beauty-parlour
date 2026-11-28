@@ -109,6 +109,42 @@ const pages = [
     canonical: `${EXPECTED_DOMAIN}/hi/blog/keratin-treatment-vs-hair-smoothening-manchar/`,
     lang: 'hi-IN',
     articleKey: 'keratin'
+  },
+  {
+    file: 'blog/winter-hair-care-manchar/index.html',
+    canonical: `${EXPECTED_DOMAIN}/blog/winter-hair-care-manchar/`,
+    lang: 'en-IN',
+    articleKey: 'winter-hair'
+  },
+  {
+    file: 'mr/blog/manchar-hiwalyat-kesanchi-kalji/index.html',
+    canonical: `${EXPECTED_DOMAIN}/mr/blog/manchar-hiwalyat-kesanchi-kalji/`,
+    lang: 'mr-IN',
+    articleKey: 'winter-hair'
+  },
+  {
+    file: 'hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal/index.html',
+    canonical: `${EXPECTED_DOMAIN}/hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal/`,
+    lang: 'hi-IN',
+    articleKey: 'winter-hair'
+  },
+  {
+    file: 'blog/winter-foot-care-manchar/index.html',
+    canonical: `${EXPECTED_DOMAIN}/blog/winter-foot-care-manchar/`,
+    lang: 'en-IN',
+    articleKey: 'winter-foot'
+  },
+  {
+    file: 'mr/blog/manchar-hiwalyat-payanchi-kalji/index.html',
+    canonical: `${EXPECTED_DOMAIN}/mr/blog/manchar-hiwalyat-payanchi-kalji/`,
+    lang: 'mr-IN',
+    articleKey: 'winter-foot'
+  },
+  {
+    file: 'hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/index.html',
+    canonical: `${EXPECTED_DOMAIN}/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/`,
+    lang: 'hi-IN',
+    articleKey: 'winter-foot'
   }
 ];
 
@@ -124,7 +160,7 @@ if (!robotsContent.includes(`Sitemap: ${EXPECTED_DOMAIN}/sitemap.xml`)) {
 }
 
 // 2. Verify sitemap.xml
-console.log('\n--- Checking sitemap.xml for all 25 canonical URLs ---');
+console.log(`\n--- Checking sitemap.xml for all ${pages.length} canonical URLs ---`);
 const sitemapContent = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 pages.forEach(p => {
   if (!sitemapContent.includes(`<loc>${p.canonical}</loc>`)) {
@@ -179,6 +215,17 @@ pages.forEach(p => {
       }
     });
 
+    if (p.articleKey) {
+      const peers = pages.filter(x => x.articleKey === p.articleKey);
+      const enPeer = peers.find(x => x.lang === 'en-IN');
+      const mrPeer = peers.find(x => x.lang === 'mr-IN');
+      const hiPeer = peers.find(x => x.lang === 'hi-IN');
+      if (enPeer && hreflangMap['en-IN'] !== enPeer.canonical) errors.push(`${p.file} en-IN hreflang mismatch`);
+      if (mrPeer && hreflangMap['mr-IN'] !== mrPeer.canonical) errors.push(`${p.file} mr-IN hreflang mismatch`);
+      if (hiPeer && hreflangMap['hi-IN'] !== hiPeer.canonical) errors.push(`${p.file} hi-IN hreflang mismatch`);
+      if (enPeer && hreflangMap['x-default'] !== enPeer.canonical) errors.push(`${p.file} x-default hreflang mismatch`);
+    }
+
     if (hreflangs.length >= 4) {
       console.log(`✅ ${p.file}: 4 reciprocal hreflang tags found (en-IN, mr-IN, hi-IN, x-default)`);
     }
@@ -192,7 +239,17 @@ pages.forEach(p => {
       if (activeButtons.length !== 1) {
         errors.push(`${p.file} expected exactly 1 active switcher button, got ${activeButtons.length}`);
       } else {
-        console.log(`✅ ${p.file}: 3-button switcher present with active language correctly flagged`);
+        if (p.articleKey) {
+          const peers = pages.filter(x => x.articleKey === p.articleKey);
+          const expectedHrefs = peers.map(x => new URL(x.canonical).pathname);
+          const actualHrefs = switcherMatches.map(m => m[1]);
+          expectedHrefs.forEach(exp => {
+            if (!actualHrefs.includes(exp)) {
+              errors.push(`${p.file} switcher missing peer translation route ${exp}`);
+            }
+          });
+        }
+        console.log(`✅ ${p.file}: 3-button switcher present with active language & exact peer routes verified`);
       }
     }
   }
@@ -214,7 +271,7 @@ pages.forEach(p => {
 
 console.log('\n--- Final Verification Summary ---');
 if (errors.length === 0) {
-  console.log('🎉 ALL 25 CANONICAL ROUTES AND MULTILINGUAL SEO CHECKS PASSED WITH ZERO ERRORS!');
+  console.log(`🎉 ALL ${pages.length} CANONICAL ROUTES AND MULTILINGUAL SEO CHECKS PASSED WITH ZERO ERRORS!`);
   process.exit(0);
 } else {
   console.error('❌ Errors found:');

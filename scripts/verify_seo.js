@@ -30,6 +30,12 @@ const pages = [
   { file: 'blog/keratin-treatment-vs-hair-smoothening-manchar/index.html', canonical: `${EXPECTED_DOMAIN}/blog/keratin-treatment-vs-hair-smoothening-manchar/` },
   { file: 'mr/blog/keratin-treatment-vs-hair-smoothening-manchar/index.html', canonical: `${EXPECTED_DOMAIN}/mr/blog/keratin-treatment-vs-hair-smoothening-manchar/` },
   { file: 'hi/blog/keratin-treatment-vs-hair-smoothening-manchar/index.html', canonical: `${EXPECTED_DOMAIN}/hi/blog/keratin-treatment-vs-hair-smoothening-manchar/` },
+  { file: 'blog/winter-hair-care-manchar/index.html', canonical: `${EXPECTED_DOMAIN}/blog/winter-hair-care-manchar/` },
+  { file: 'mr/blog/manchar-hiwalyat-kesanchi-kalji/index.html', canonical: `${EXPECTED_DOMAIN}/mr/blog/manchar-hiwalyat-kesanchi-kalji/` },
+  { file: 'hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal/index.html', canonical: `${EXPECTED_DOMAIN}/hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal/` },
+  { file: 'blog/winter-foot-care-manchar/index.html', canonical: `${EXPECTED_DOMAIN}/blog/winter-foot-care-manchar/` },
+  { file: 'mr/blog/manchar-hiwalyat-payanchi-kalji/index.html', canonical: `${EXPECTED_DOMAIN}/mr/blog/manchar-hiwalyat-payanchi-kalji/` },
+  { file: 'hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/index.html', canonical: `${EXPECTED_DOMAIN}/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/` },
 ];
 
 let errors = [];

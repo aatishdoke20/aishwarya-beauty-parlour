@@ -2,7 +2,7 @@
  * Aishwarya Beauty Parlour - Multilingual Static Blog Site Generator
  * Compiles content/blog/*.md into production-ready, crawlable, pre-rendered static HTML
  * 
- * Supports 5-Article Multilingual Architecture (15 article variants + 3 blog archives = 18 routes):
+ * Supports Multilingual Architecture (EN / MR / HI articles + 3 blog archives):
  * - English (en-IN): /blog/ and /blog/{slug}/
  * - Marathi (mr-IN): /mr/blog/ and /mr/blog/{slug}/
  * - Hindi (hi-IN): /hi/blog/ and /hi/blog/{slug}/
@@ -1048,7 +1048,7 @@ ${getHeaderHtml('blog', lang)}
         </nav>
         <div class="lang-switcher" role="navigation" aria-label="Language selection">
           <span class="lang-label">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
             <span>Language:</span>
           </span>
           <a href="/blog/${enSlug}/" class="lang-btn ${lang === 'en' ? 'active' : ''}" ${lang === 'en' ? 'aria-current="true"' : ''} hreflang="en-IN" lang="en">EN</a>
@@ -1072,7 +1072,7 @@ ${getHeaderHtml('blog', lang)}
             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
             <span>${strings.directAnswerBadge}</span>
           </div>
-          <p class="direct-answer-text">${standfirst}</p>
+          <p class="direct-answer-text">${inlineFormat(standfirst)}</p>
         </div>
 
         <div class="article-meta-banner">
@@ -1462,7 +1462,7 @@ ${getHeaderHtml('blog', lang)}
       </section>
       ` : ''}
 
-      <!-- Articles Grid (Shows all 5 published articles for active language) -->
+      <!-- Articles Grid (Shows all ${publishedPosts.length} published articles for active language) -->
       <section aria-labelledby="all-guides-heading">
         <h2 id="all-guides-heading" class="blog-hero-title" style="font-size: 1.85rem; margin-bottom: 2rem;">${strings.latestGuides}</h2>
         

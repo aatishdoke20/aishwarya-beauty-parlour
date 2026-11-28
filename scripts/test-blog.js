@@ -97,6 +97,8 @@ More text
   const facialFile = path.join(ROOT_DIR, 'content', 'blog', 'facial-in-manchar-how-to-choose.md');
   const waxingFile = path.join(ROOT_DIR, 'content', 'blog', 'waxing-in-manchar-rica-chocolate-soft-wax.md');
   const keratinFile = path.join(ROOT_DIR, 'content', 'blog', 'keratin-treatment-vs-hair-smoothening-manchar.md');
+  const winterHairFile = path.join(ROOT_DIR, 'content', 'blog', 'winter-hair-care-manchar.md');
+  const winterFootFile = path.join(ROOT_DIR, 'content', 'blog', 'winter-foot-care-manchar.md');
 
   runTest('Seed article 1 exists with required metadata', () => {
     assert.ok(fs.existsSync(haircutFile), 'haircut article file missing');
@@ -148,6 +150,30 @@ More text
     assert.strictEqual(frontmatter.status, 'published');
     assert.ok(frontmatter.featuredImage?.alt, 'Missing featured image alt');
     assert.ok(body.includes('keratin') || body.includes('Keratin'), 'Body missing expected keratin copy');
+  });
+
+  runTest('Seed article 6 (Winter Hair Care) exists with required metadata', () => {
+    assert.ok(fs.existsSync(winterHairFile), 'winter hair care article file missing');
+    const content = fs.readFileSync(winterHairFile, 'utf8');
+    const { frontmatter, body } = parseMarkdownFile(content);
+    assert.strictEqual(frontmatter.slug, 'winter-hair-care-manchar');
+    assert.strictEqual(frontmatter.status, 'published');
+    assert.ok(frontmatter.featuredImage?.alt, 'Missing featured image alt');
+    assert.ok(frontmatter.seo?.title, 'Missing SEO title');
+    assert.ok(frontmatter.seo?.description, 'Missing meta description');
+    assert.ok(body.includes('dry scalp') && body.includes('dandruff'), 'Body missing expected winter hair care copy');
+  });
+
+  runTest('Seed article 7 (Winter Foot Care) exists with required metadata', () => {
+    assert.ok(fs.existsSync(winterFootFile), 'winter foot care article file missing');
+    const content = fs.readFileSync(winterFootFile, 'utf8');
+    const { frontmatter, body } = parseMarkdownFile(content);
+    assert.strictEqual(frontmatter.slug, 'winter-foot-care-manchar');
+    assert.strictEqual(frontmatter.status, 'published');
+    assert.ok(frontmatter.featuredImage?.alt, 'Missing featured image alt');
+    assert.ok(frontmatter.seo?.title, 'Missing SEO title');
+    assert.ok(frontmatter.seo?.description, 'Missing meta description');
+    assert.ok(body.includes('rough heels'), 'Body missing expected winter foot care copy');
   });
 
   // TEST SUITE 4: DRAFT EXCLUSION TEST
@@ -254,16 +280,22 @@ Draft body content.
     const img3 = path.join(ROOT_DIR, 'images', 'blog', 'blog-facial-in-manchar-how-to-choose.jpg');
     const img4 = path.join(ROOT_DIR, 'images', 'blog', 'blog-waxing-in-manchar-rica-chocolate-soft-wax.jpg');
     const img5 = path.join(ROOT_DIR, 'images', 'blog', 'blog-keratin-treatment-vs-hair-smoothening-manchar.jpg');
+    const img6 = path.join(ROOT_DIR, 'images', 'blog', 'blog-winter-hair-care-manchar.jpg');
+    const img7 = path.join(ROOT_DIR, 'images', 'blog', 'blog-winter-foot-care-manchar.jpg');
     assert.ok(fs.existsSync(img1), 'Haircut blog image missing from disk');
     assert.ok(fs.existsSync(img2), 'Bridal blog image missing from disk');
     assert.ok(fs.existsSync(img3), 'Facial blog image missing from disk');
     assert.ok(fs.existsSync(img4), 'Waxing blog image missing from disk');
     assert.ok(fs.existsSync(img5), 'Keratin blog image missing from disk');
+    assert.ok(fs.existsSync(img6), 'Winter Hair Care blog image missing from disk');
+    assert.ok(fs.existsSync(img7), 'Winter Foot Care blog image missing from disk');
     assert.ok(fs.statSync(img1).size > 10000, 'Image 1 is corrupt or empty');
     assert.ok(fs.statSync(img2).size > 10000, 'Image 2 is corrupt or empty');
     assert.ok(fs.statSync(img3).size > 10000, 'Image 3 is corrupt or empty');
     assert.ok(fs.statSync(img4).size > 10000, 'Image 4 is corrupt or empty');
     assert.ok(fs.statSync(img5).size > 10000, 'Image 5 is corrupt or empty');
+    assert.ok(fs.statSync(img6).size > 10000, 'Image 6 is corrupt or empty');
+    assert.ok(fs.statSync(img7).size > 10000, 'Image 7 is corrupt or empty');
   });
 
   // TEST SUITE 8: SECURITY & ADMIN AUTHENTICATION
