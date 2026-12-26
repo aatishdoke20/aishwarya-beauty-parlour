@@ -4,6 +4,8 @@ Allow: /css/
 Allow: /js/
 Allow: /images/
 Allow: /blog/
+Allow: /mr/blog/
+Allow: /hi/blog/
 Disallow: /admin/
 Disallow: /api/
 

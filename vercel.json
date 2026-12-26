@@ -1,0 +1,57 @@
+{
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/mr/blog.html", "destination": "/mr/blog/", "permanent": true },
+    { "source": "/hi/blog.html", "destination": "/hi/blog/", "permanent": true },
+
+    { "source": "/blog/ladies-haircut-hair-spa-manchar.html", "destination": "/blog/ladies-haircut-hair-spa-manchar/", "permanent": true },
+    { "source": "/blog/maharashtrian-bridal-makeup-manchar.html", "destination": "/blog/maharashtrian-bridal-makeup-manchar/", "permanent": true },
+    { "source": "/blog/facial-in-manchar-how-to-choose.html", "destination": "/blog/facial-in-manchar-how-to-choose/", "permanent": true },
+    { "source": "/blog/waxing-in-manchar-rica-chocolate-soft-wax.html", "destination": "/blog/waxing-in-manchar-rica-chocolate-soft-wax/", "permanent": true },
+    { "source": "/blog/keratin-treatment-vs-hair-smoothening-manchar.html", "destination": "/blog/keratin-treatment-vs-hair-smoothening-manchar/", "permanent": true },
+    { "source": "/blog/winter-hair-care-manchar.html", "destination": "/blog/winter-hair-care-manchar/", "permanent": true },
+    { "source": "/blog/winter-foot-care-manchar.html", "destination": "/blog/winter-foot-care-manchar/", "permanent": true },
+
+    { "source": "/mr/blog/manchar-ladies-haircut-hair-spa.html", "destination": "/mr/blog/manchar-ladies-haircut-hair-spa/", "permanent": true },
+    { "source": "/mr/blog/manchar-maharashtrian-bridal-makeup.html", "destination": "/mr/blog/manchar-maharashtrian-bridal-makeup/", "permanent": true },
+    { "source": "/mr/blog/facial-in-manchar-how-to-choose.html", "destination": "/mr/blog/facial-in-manchar-how-to-choose/", "permanent": true },
+    { "source": "/mr/blog/waxing-in-manchar-rica-chocolate-soft-wax.html", "destination": "/mr/blog/waxing-in-manchar-rica-chocolate-soft-wax/", "permanent": true },
+    { "source": "/mr/blog/keratin-treatment-vs-hair-smoothening-manchar.html", "destination": "/mr/blog/keratin-treatment-vs-hair-smoothening-manchar/", "permanent": true },
+    { "source": "/mr/blog/manchar-hiwalyat-kesanchi-kalji.html", "destination": "/mr/blog/manchar-hiwalyat-kesanchi-kalji/", "permanent": true },
+    { "source": "/mr/blog/manchar-hiwalyat-payanchi-kalji.html", "destination": "/mr/blog/manchar-hiwalyat-payanchi-kalji/", "permanent": true },
+
+    { "source": "/hi/blog/manchar-me-ladies-haircut-hair-spa.html", "destination": "/hi/blog/manchar-me-ladies-haircut-hair-spa/", "permanent": true },
+    { "source": "/hi/blog/manchar-me-maharashtrian-bridal-makeup.html", "destination": "/hi/blog/manchar-me-maharashtrian-bridal-makeup/", "permanent": true },
+    { "source": "/hi/blog/facial-in-manchar-how-to-choose.html", "destination": "/hi/blog/facial-in-manchar-how-to-choose/", "permanent": true },
+    { "source": "/hi/blog/waxing-in-manchar-rica-chocolate-soft-wax.html", "destination": "/hi/blog/waxing-in-manchar-rica-chocolate-soft-wax/", "permanent": true },
+    { "source": "/hi/blog/keratin-treatment-vs-hair-smoothening-manchar.html", "destination": "/hi/blog/keratin-treatment-vs-hair-smoothening-manchar/", "permanent": true },
+    { "source": "/hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal.html", "destination": "/hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal/", "permanent": true },
+    { "source": "/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal.html", "destination": "/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/", "permanent": true },
+
+    { "source": "/mr/blog/ladies-haircut-hair-spa-manchar", "destination": "/mr/blog/manchar-ladies-haircut-hair-spa/", "permanent": true },
+    { "source": "/mr/blog/ladies-haircut-hair-spa-manchar/", "destination": "/mr/blog/manchar-ladies-haircut-hair-spa/", "permanent": true },
+    { "source": "/mr/blog/ladies-haircut-hair-spa-manchar.html", "destination": "/mr/blog/manchar-ladies-haircut-hair-spa/", "permanent": true },
+    { "source": "/mr/blog/maharashtrian-bridal-makeup-manchar", "destination": "/mr/blog/manchar-maharashtrian-bridal-makeup/", "permanent": true },
+    { "source": "/mr/blog/maharashtrian-bridal-makeup-manchar/", "destination": "/mr/blog/manchar-maharashtrian-bridal-makeup/", "permanent": true },
+    { "source": "/mr/blog/maharashtrian-bridal-makeup-manchar.html", "destination": "/mr/blog/manchar-maharashtrian-bridal-makeup/", "permanent": true },
+    { "source": "/mr/blog/winter-hair-care-manchar", "destination": "/mr/blog/manchar-hiwalyat-kesanchi-kalji/", "permanent": true },
+    { "source": "/mr/blog/winter-hair-care-manchar/", "destination": "/mr/blog/manchar-hiwalyat-kesanchi-kalji/", "permanent": true },
+    { "source": "/mr/blog/winter-hair-care-manchar.html", "destination": "/mr/blog/manchar-hiwalyat-kesanchi-kalji/", "permanent": true },
+    { "source": "/mr/blog/winter-foot-care-manchar", "destination": "/mr/blog/manchar-hiwalyat-payanchi-kalji/", "permanent": true },
+    { "source": "/mr/blog/winter-foot-care-manchar/", "destination": "/mr/blog/manchar-hiwalyat-payanchi-kalji/", "permanent": true },
+    { "source": "/mr/blog/winter-foot-care-manchar.html", "destination": "/mr/blog/manchar-hiwalyat-payanchi-kalji/", "permanent": true },
+
+    { "source": "/hi/blog/ladies-haircut-hair-spa-manchar", "destination": "/hi/blog/manchar-me-ladies-haircut-hair-spa/", "permanent": true },
+    { "source": "/hi/blog/ladies-haircut-hair-spa-manchar/", "destination": "/hi/blog/manchar-me-ladies-haircut-hair-spa/", "permanent": true },
+    { "source": "/hi/blog/ladies-haircut-hair-spa-manchar.html", "destination": "/hi/blog/manchar-me-ladies-haircut-hair-spa/", "permanent": true },
+    { "source": "/hi/blog/maharashtrian-bridal-makeup-manchar", "destination": "/hi/blog/manchar-me-maharashtrian-bridal-makeup/", "permanent": true },
+    { "source": "/hi/blog/maharashtrian-bridal-makeup-manchar/", "destination": "/hi/blog/manchar-me-maharashtrian-bridal-makeup/", "permanent": true },
+    { "source": "/hi/blog/maharashtrian-bridal-makeup-manchar.html", "destination": "/hi/blog/manchar-me-maharashtrian-bridal-makeup/", "permanent": true },
+    { "source": "/hi/blog/winter-hair-care-manchar", "destination": "/hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal/", "permanent": true },
+    { "source": "/hi/blog/winter-hair-care-manchar/", "destination": "/hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal/", "permanent": true },
+    { "source": "/hi/blog/winter-hair-care-manchar.html", "destination": "/hi/blog/manchar-me-sardiyon-me-balon-ki-dekhbhal/", "permanent": true },
+    { "source": "/hi/blog/winter-foot-care-manchar", "destination": "/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/", "permanent": true },
+    { "source": "/hi/blog/winter-foot-care-manchar/", "destination": "/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/", "permanent": true },
+    { "source": "/hi/blog/winter-foot-care-manchar.html", "destination": "/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/", "permanent": true }
+  ]
+}

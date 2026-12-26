@@ -569,7 +569,7 @@ function getHeaderHtml(activePage = 'blog', lang = 'en') {
   <!-- Site Header -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <a href="/index.html" class="brand-lockup" aria-label="Aishwarya Beauty Parlour Manchar - Home">
+      <a href="/" class="brand-lockup" aria-label="Aishwarya Beauty Parlour Manchar - Home">
         <div class="brand-crest" aria-hidden="true"><img src="/images/logo.svg" alt="Aishwarya Beauty Parlour Logo" class="brand-crest-img" width="44" height="44"></div>
         <div class="brand-text">
           <span class="brand-name">Aishwarya Beauty Parlour</span>
@@ -579,7 +579,7 @@ function getHeaderHtml(activePage = 'blog', lang = 'en') {
 
       <!-- Navigation Links -->
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/" class="nav-link">Home</a>
         <a href="/about.html" class="nav-link">About</a>
         <a href="/services.html" class="nav-link">Services</a>
         <a href="/bridal-makeup.html" class="nav-link">Bridal Makeup</a>
@@ -621,7 +621,7 @@ function getHeaderHtml(activePage = 'blog', lang = 'en') {
       </button>
     </div>
     <div class="mobile-drawer-links">
-      <a href="/index.html" class="mobile-nav-link">Home</a>
+      <a href="/" class="mobile-nav-link">Home</a>
       <a href="/about.html" class="mobile-nav-link">About Varsha Doke</a>
       <a href="/services.html" class="mobile-nav-link">Services Catalog</a>
       <a href="/bridal-makeup.html" class="mobile-nav-link">Bridal Makeup</a>
@@ -1041,7 +1041,7 @@ ${getHeaderHtml('blog', lang)}
       <div class="blog-top-bar">
         <nav class="blog-breadcrumbs" aria-label="Breadcrumbs">
           <ol>
-            <li><a href="/index.html">${strings.homeTitle}</a></li>
+            <li><a href="/">${strings.homeTitle}</a></li>
             <li><a href="${archiveUrl}">${strings.blogTitle}</a></li>
             <li aria-current="page">${post.title}</li>
           </ol>
@@ -1353,7 +1353,7 @@ ${getHeaderHtml('blog', lang)}
         <div class="blog-top-bar" style="padding-top: 0;">
           <nav class="blog-breadcrumbs" aria-label="Breadcrumbs">
             <ol>
-              <li><a href="/index.html">${strings.homeTitle}</a></li>
+              <li><a href="/">${strings.homeTitle}</a></li>
               <li aria-current="page">${strings.blogTitle}</li>
             </ol>
           </nav>
@@ -1685,12 +1685,33 @@ function build() {
   console.log(`📌 Published posts: ${publishedPosts.length}`);
   console.log(`🔒 Draft posts (excluded from public site & sitemap): ${draftPosts.length}`);
 
-  // Build each published post in its proper language directory
+  // Helper to remove stale duplicate flat .html files & non-canonical slug aliases
+  function cleanDuplicateAliases(baseDir, canonicalSlugs) {
+    if (!fs.existsSync(baseDir)) return 0;
+    let removed = 0;
+    for (const entry of fs.readdirSync(baseDir, { withFileTypes: true })) {
+      const fullPath = path.join(baseDir, entry.name);
+      if (entry.isFile() && entry.name.endsWith('.html') && entry.name !== 'index.html') {
+        fs.unlinkSync(fullPath);
+        removed++;
+      } else if (entry.isDirectory() && !canonicalSlugs.has(entry.name)) {
+        fs.rmSync(fullPath, { recursive: true, force: true });
+        removed++;
+      }
+    }
+    return removed;
+  }
+
+  const canonicalSlugsByLang = { en: new Set(), mr: new Set(), hi: new Set() };
+
+  // Build each published post ONLY at its canonical /{lang}/blog/{slug}/index.html path
   for (const post of publishedPosts) {
     const lang = post.lang || 'en';
     let baseOutDir = BLOG_OUT_DIR;
     if (lang === 'mr') baseOutDir = MR_BLOG_OUT_DIR;
     else if (lang === 'hi') baseOutDir = HI_BLOG_OUT_DIR;
+
+    canonicalSlugsByLang[lang].add(post.slug);
 
     const postDir = path.join(baseOutDir, post.slug);
     if (!fs.existsSync(postDir)) {
@@ -1699,24 +1720,27 @@ function build() {
 
     const html = buildArticlePage(post, allPosts);
 
-    // Save as /{lang}/blog/{slug}/index.html
+    // Save strictly as /{lang}/blog/{slug}/index.html (prevents HTTP 200 duplicate URLs)
     const indexPath = path.join(postDir, 'index.html');
     fs.writeFileSync(indexPath, html, 'utf8');
 
-    // Also save as /{lang}/blog/{slug}.html for static server compatibility
-    const compatPath = path.join(baseOutDir, `${post.slug}.html`);
-    fs.writeFileSync(compatPath, html, 'utf8');
-
-    // If English peer slug differs from localized slug, generate alias in localized directory
-    if (post.peerSlugs && post.peerSlugs.en && post.peerSlugs.en !== post.slug) {
-      const aliasDir = path.join(baseOutDir, post.peerSlugs.en);
-      if (!fs.existsSync(aliasDir)) fs.mkdirSync(aliasDir, { recursive: true });
-      fs.writeFileSync(path.join(aliasDir, 'index.html'), html, 'utf8');
-      fs.writeFileSync(path.join(baseOutDir, `${post.peerSlugs.en}.html`), html, 'utf8');
-    }
-
     const displayRoute = lang === 'en' ? `/blog/${post.slug}/` : `/${lang}/blog/${post.slug}/`;
     console.log(`  ✅ Generated: ${displayRoute}`);
+  }
+
+  // Remove any legacy duplicate flat .html files or English-slug alias folders
+  const removedEn = cleanDuplicateAliases(BLOG_OUT_DIR, canonicalSlugsByLang.en);
+  const removedMr = cleanDuplicateAliases(MR_BLOG_OUT_DIR, canonicalSlugsByLang.mr);
+  const removedHi = cleanDuplicateAliases(HI_BLOG_OUT_DIR, canonicalSlugsByLang.hi);
+  for (const staleArchive of [path.join(ROOT_DIR, 'mr', 'blog.html'), path.join(ROOT_DIR, 'hi', 'blog.html')]) {
+    if (fs.existsSync(staleArchive)) {
+      fs.unlinkSync(staleArchive);
+      console.log(`  🧹 Removed duplicate archive file: ${path.relative(ROOT_DIR, staleArchive)}`);
+    }
+  }
+  const totalRemoved = removedEn + removedMr + removedHi;
+  if (totalRemoved > 0) {
+    console.log(`  🧹 Cleaned ${totalRemoved} duplicate alias file(s)/folder(s)`);
   }
 
   // 1. Build English Blog Index: /blog/index.html
@@ -1724,21 +1748,15 @@ function build() {
   fs.writeFileSync(path.join(BLOG_OUT_DIR, 'index.html'), enIndexHtml, 'utf8');
   console.log('  ✅ Generated: /blog/index.html');
 
-  // 2. Build Marathi Blog Index: /mr/blog/index.html & /mr/blog.html
+  // 2. Build Marathi Blog Index: /mr/blog/index.html
   const mrIndexHtml = buildBlogIndexPage(publishedPosts, 'mr');
   fs.writeFileSync(path.join(MR_BLOG_OUT_DIR, 'index.html'), mrIndexHtml, 'utf8');
-  const mrParentDir = path.join(ROOT_DIR, 'mr');
-  if (!fs.existsSync(mrParentDir)) fs.mkdirSync(mrParentDir, { recursive: true });
-  fs.writeFileSync(path.join(mrParentDir, 'blog.html'), mrIndexHtml, 'utf8');
-  console.log('  ✅ Generated: /mr/blog/index.html & /mr/blog.html');
+  console.log('  ✅ Generated: /mr/blog/index.html');
 
-  // 3. Build Hindi Blog Index: /hi/blog/index.html & /hi/blog.html
+  // 3. Build Hindi Blog Index: /hi/blog/index.html
   const hiIndexHtml = buildBlogIndexPage(publishedPosts, 'hi');
   fs.writeFileSync(path.join(HI_BLOG_OUT_DIR, 'index.html'), hiIndexHtml, 'utf8');
-  const hiParentDir = path.join(ROOT_DIR, 'hi');
-  if (!fs.existsSync(hiParentDir)) fs.mkdirSync(hiParentDir, { recursive: true });
-  fs.writeFileSync(path.join(hiParentDir, 'blog.html'), hiIndexHtml, 'utf8');
-  console.log('  ✅ Generated: /hi/blog/index.html & /hi/blog.html');
+  console.log('  ✅ Generated: /hi/blog/index.html');
 
   // Update Sitemap
   updateSitemap(publishedPosts);
