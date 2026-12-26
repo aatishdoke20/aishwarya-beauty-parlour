@@ -18,8 +18,8 @@ featuredImage:
   alt: "A stylist finishing the face-framing layers of a woman's haircut in a warm salon setting"
   caption: "Illustrative salon image. Ask for a consultation to choose a cut that suits your hair texture and routine."
 seo:
-  title: "Ladies Haircut & Hair Spa in Manchar | Aishwarya Beauty Parlour"
-  description: "Compare butterfly, layered and step cuts, learn when to choose a hair spa, and plan a visit to Aishwarya Beauty Parlour in Patilwada, Manchar."
+  title: "Ladies Haircut & Hair Spa in Manchar | Butterfly, Layer & Step Cuts"
+  description: "Compare butterfly, layered & step haircuts plus Hair Spa Therapy in Patilwada, Manchar (2 min from S.T. Bus Stand). Open daily 10:30 AM–8 PM. Book on WhatsApp."
   canonical: "https://www.aishwaryaparlour.in/blog/ladies-haircut-hair-spa-manchar/"
   focusKeyword: "ladies haircut in Manchar"
   relatedKeywords:

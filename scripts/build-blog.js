@@ -49,7 +49,7 @@ const UI_STRINGS = {
     archiveHeroDesc: 'Your trusted local companion for precision haircut shaping, relaxing facial skincare, professional waxing, hair smoothening, and traditional Maharashtrian bridal artistry. Curated by Varsha Doke with around 20 years of hands-on salon experience in Patilwada, Manchar (near S.T. Bus Stand). Proudly serving clients across Manchar, Ambegaon Taluka, Ghodegaon, Kalamb, Pimpalgaon, Narayangaon, and Landewadi.',
     archiveMetaTitle: 'The Beauty Journal | Hair, Skincare & Bridal Guides in Manchar | Aishwarya Beauty Parlour',
     archiveMetaDesc: 'Authentic ladies haircut styling, facial skincare, waxing choices, keratin smoothening, and Maharashtrian bridal makeup guides by Varsha Doke in Patilwada, Manchar.',
-    geoBanner: '📍 <strong>Salon Studio:</strong> Shop No. B-5, Shet Ambalal Trust Complex, Patilwada, Manchar • Call: <a href="tel:+919561985045" style="color: inherit; text-decoration: underline;">+91 95619 85045</a> • Serving Ambegaon Taluka, Ghodegaon, Kalamb, Pimpalgaon & Landewadi',
+    geoBanner: '📍 <strong>Salon Studio:</strong> Shop No. B-5, Shet Ambalal Trust Complex, near S.T. Bus Stand, Patilwada, Manchar • Call: <a href="tel:+919561985045" style="color: inherit; text-decoration: underline;">+91 95619 85045</a> • Serving Ambegaon, Junnar &amp; Khed belt (up to ~60 km)',
     aeoTitle: 'Manchar Salon & Beauty Advice At A Glance',
     aeoItems: [
       { title: 'Haircuts in Manchar', text: 'Butterfly, layered and step cuts provide natural volume and easy air-dry styling without removing too much length, holding shape through local weather.' },
@@ -1630,13 +1630,13 @@ ${getFooterHtml()}
  */
 function updateSitemap(publishedPosts) {
   const existingPages = [
-    { loc: `${BASE_URL}/`, lastmod: '2026-10-13', changefreq: 'weekly', priority: '1.0' },
-    { loc: `${BASE_URL}/about.html`, lastmod: '2026-10-13', changefreq: 'monthly', priority: '0.9' },
-    { loc: `${BASE_URL}/services.html`, lastmod: '2026-10-13', changefreq: 'weekly', priority: '0.9' },
-    { loc: `${BASE_URL}/bridal-makeup.html`, lastmod: '2026-10-13', changefreq: 'weekly', priority: '0.95' },
-    { loc: `${BASE_URL}/gallery.html`, lastmod: '2026-10-13', changefreq: 'weekly', priority: '0.9' },
-    { loc: `${BASE_URL}/location.html`, lastmod: '2026-10-13', changefreq: 'weekly', priority: '0.85' },
-    { loc: `${BASE_URL}/contact.html`, lastmod: '2026-10-13', changefreq: 'monthly', priority: '0.9' },
+    { loc: `${BASE_URL}/`, lastmod: '2026-12-26', changefreq: 'weekly', priority: '1.0' },
+    { loc: `${BASE_URL}/about.html`, lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
+    { loc: `${BASE_URL}/services.html`, lastmod: '2026-12-26', changefreq: 'weekly', priority: '0.9' },
+    { loc: `${BASE_URL}/bridal-makeup.html`, lastmod: '2026-12-26', changefreq: 'weekly', priority: '0.95' },
+    { loc: `${BASE_URL}/gallery.html`, lastmod: '2026-12-26', changefreq: 'weekly', priority: '0.9' },
+    { loc: `${BASE_URL}/location.html`, lastmod: '2026-12-26', changefreq: 'weekly', priority: '0.85' },
+    { loc: `${BASE_URL}/contact.html`, lastmod: '2026-12-26', changefreq: 'monthly', priority: '0.9' },
     // 3 Multilingual Blog Archives
     { loc: `${BASE_URL}/blog/`, lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '0.9' },
     { loc: `${BASE_URL}/mr/blog/`, lastmod: new Date().toISOString().split('T')[0], changefreq: 'weekly', priority: '0.85' },

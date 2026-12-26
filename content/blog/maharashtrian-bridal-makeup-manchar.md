@@ -18,8 +18,8 @@ featuredImage:
   alt: "A Maharashtrian bride wearing a traditional green Nauvari saree, gold jewellery, a nath and mundavalya"
   caption: "Illustrative bridal image. Share your saree, jewellery and ceremony details during consultation to plan a coordinated look."
 seo:
-  title: "Maharashtrian Bridal Makeup in Manchar | Aishwarya Beauty Parlour"
-  description: "Plan a traditional Nauvari or Paithani bridal look in Manchar. Compare traditional styling and HD makeup, learn what to bring, and find studio contact details."
+  title: "Maharashtrian Bridal Makeup in Manchar | Nauvari, HD & Booking Guide"
+  description: "Plan traditional Nauvari or Paithani bridal makeup in Manchar with HD finish & hairstyling. Trusted by brides from Ambegaon, Narayangaon, Ghodegaon & Junnar. WhatsApp +91 95619 85045."
   canonical: "https://www.aishwaryaparlour.in/blog/maharashtrian-bridal-makeup-manchar/"
   focusKeyword: "Maharashtrian bridal makeup in Manchar"
   relatedKeywords:
