@@ -5648,6 +5648,257 @@ button {
   display: none;
 }
 
+/* ==========================================================================
+   VISUAL STUDIO PREVIEW STRIP ("Inside Our Manchar Studio")
+   ========================================================================== */
+.studio-preview-section {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.studio-preview-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.studio-preview-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold-dark, #8c6a23);
+  margin-bottom: 0.3rem;
+}
+
+.studio-preview-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 2.5vw, 1.85rem);
+  color: var(--color-text-charcoal);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.studio-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.studio-preview-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-surface, #fff);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md, 12px);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 6px 18px rgba(32, 24, 20, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.studio-preview-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(32, 24, 20, 0.1);
+  border-color: var(--color-accent-gold);
+}
+
+.studio-preview-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-bg-cream, #f5efe6);
+}
+
+.studio-preview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.studio-preview-card:hover .studio-preview-media img {
+  transform: scale(1.04);
+}
+
+.studio-preview-caption {
+  padding: 0.75rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.studio-preview-caption span:last-child {
+  color: var(--color-accent-gold-dark, #8c6a23);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   JOURNAL MINI VISUAL CAROUSEL ("Browse More Guides")
+   ========================================================================== */
+.journal-mini-wrap {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.journal-mini-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold-dark, #8c6a23);
+  margin: 0 0 0.85rem;
+  text-align: center;
+}
+
+.journal-mini-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.journal-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem;
+  background: var(--color-bg-surface, #fff);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md, 12px);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.journal-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-gold);
+  box-shadow: 0 8px 18px rgba(32, 24, 20, 0.08);
+}
+
+.journal-mini-thumb {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+  background: var(--color-bg-cream, #f5efe6);
+}
+
+.journal-mini-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.journal-mini-cat {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-blush-dark, #8f4654);
+}
+
+.journal-mini-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-charcoal);
+}
+
+.journal-mini-read {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.journal-lang-pills {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.journal-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent-gold);
+  background: var(--color-bg-surface, #fff);
+  color: var(--color-text-charcoal);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.journal-lang-pill:hover {
+  background: var(--color-accent-gold);
+  color: #1c1512;
+}
+
+.mobile-swipe-hint {
+  display: none;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .studio-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journal-mini-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .studio-preview-grid,
+  .journal-mini-strip {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.85rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .studio-preview-grid::-webkit-scrollbar,
+  .journal-mini-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .studio-preview-card {
+    flex: 0 0 76%;
+    scroll-snap-align: start;
+  }
+  .journal-mini-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  .mobile-swipe-hint {
+    display: block;
+  }
+}
+
 @media (max-width: 768px) {
   /* Ensure fixed bottom CTA bar does not cover page content or footer */
   body {
@@ -5657,6 +5908,10 @@ button {
   /* Hide the old single floating whatsapp button so it doesn't clash with sticky bar */
   .floating-whatsapp-btn {
     display: none !important;
+  }
+
+  .back-to-top-btn {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .mobile-sticky-cta-bar {
