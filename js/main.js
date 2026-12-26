@@ -43,6 +43,8 @@ export const WHATSAPP_PRESET_MESSAGES = {
   'hair-smoothening': 'Hello, I would like to enquire about Hair Smoothening at Aishwarya Beauty Parlour Manchar.',
   'hair-straightening': 'Hello, I would like to enquire about Hair Straightening at Aishwarya Beauty Parlour Manchar.',
   'hair-botox': 'Hello, I would like to enquire about Hair Botox Treatment at Aishwarya Beauty Parlour Manchar.',
+  'hair-colour': 'Hello, I would like to enquire about Hair Colouring (root touch-up, global colour or highlights) at Aishwarya Beauty Parlour Manchar.',
+  'hair-color': 'Hello, I would like to enquire about Hair Colouring (root touch-up, global colour or highlights) at Aishwarya Beauty Parlour Manchar.',
 
   // Waxing Sub-services
   'regular-wax': 'Hello, I would like to enquire about Regular Waxing at Aishwarya Beauty Parlour Manchar.',

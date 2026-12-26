@@ -36,6 +36,9 @@ const pages = [
   { file: 'blog/winter-foot-care-manchar/index.html', canonical: `${EXPECTED_DOMAIN}/blog/winter-foot-care-manchar/` },
   { file: 'mr/blog/manchar-hiwalyat-payanchi-kalji/index.html', canonical: `${EXPECTED_DOMAIN}/mr/blog/manchar-hiwalyat-payanchi-kalji/` },
   { file: 'hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/index.html', canonical: `${EXPECTED_DOMAIN}/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/` },
+  { file: 'blog/hair-colouring-in-manchar/index.html', canonical: `${EXPECTED_DOMAIN}/blog/hair-colouring-in-manchar/` },
+  { file: 'mr/blog/manchar-hair-colouring/index.html', canonical: `${EXPECTED_DOMAIN}/mr/blog/manchar-hair-colouring/` },
+  { file: 'hi/blog/manchar-me-hair-colouring/index.html', canonical: `${EXPECTED_DOMAIN}/hi/blog/manchar-me-hair-colouring/` },
 ];
 
 let errors = [];

@@ -145,6 +145,24 @@ const pages = [
     canonical: `${EXPECTED_DOMAIN}/hi/blog/manchar-me-sardiyon-me-pairon-ki-dekhbhal/`,
     lang: 'hi-IN',
     articleKey: 'winter-foot'
+  },
+  {
+    file: 'blog/hair-colouring-in-manchar/index.html',
+    canonical: `${EXPECTED_DOMAIN}/blog/hair-colouring-in-manchar/`,
+    lang: 'en-IN',
+    articleKey: 'hair-colour'
+  },
+  {
+    file: 'mr/blog/manchar-hair-colouring/index.html',
+    canonical: `${EXPECTED_DOMAIN}/mr/blog/manchar-hair-colouring/`,
+    lang: 'mr-IN',
+    articleKey: 'hair-colour'
+  },
+  {
+    file: 'hi/blog/manchar-me-hair-colouring/index.html',
+    canonical: `${EXPECTED_DOMAIN}/hi/blog/manchar-me-hair-colouring/`,
+    lang: 'hi-IN',
+    articleKey: 'hair-colour'
   }
 ];
 

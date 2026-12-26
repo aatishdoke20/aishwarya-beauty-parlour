@@ -99,6 +99,7 @@ More text
   const keratinFile = path.join(ROOT_DIR, 'content', 'blog', 'keratin-treatment-vs-hair-smoothening-manchar.md');
   const winterHairFile = path.join(ROOT_DIR, 'content', 'blog', 'winter-hair-care-manchar.md');
   const winterFootFile = path.join(ROOT_DIR, 'content', 'blog', 'winter-foot-care-manchar.md');
+  const hairColourFile = path.join(ROOT_DIR, 'content', 'blog', 'hair-colouring-in-manchar.md');
 
   runTest('Seed article 1 exists with required metadata', () => {
     assert.ok(fs.existsSync(haircutFile), 'haircut article file missing');
@@ -174,6 +175,18 @@ More text
     assert.ok(frontmatter.seo?.title, 'Missing SEO title');
     assert.ok(frontmatter.seo?.description, 'Missing meta description');
     assert.ok(body.includes('rough heels'), 'Body missing expected winter foot care copy');
+  });
+
+  runTest('Seed article 8 (Hair Colouring) exists with required metadata', () => {
+    assert.ok(fs.existsSync(hairColourFile), 'hair colouring article file missing');
+    const content = fs.readFileSync(hairColourFile, 'utf8');
+    const { frontmatter, body } = parseMarkdownFile(content);
+    assert.strictEqual(frontmatter.slug, 'hair-colouring-in-manchar');
+    assert.strictEqual(frontmatter.status, 'published');
+    assert.ok(frontmatter.featuredImage?.alt, 'Missing featured image alt');
+    assert.ok(frontmatter.seo?.title, 'Missing SEO title');
+    assert.ok(frontmatter.seo?.description, 'Missing meta description');
+    assert.ok(body.includes('Root Touch-Up') && body.includes('patch test'), 'Body missing expected hair colouring copy');
   });
 
   // TEST SUITE 4: DRAFT EXCLUSION TEST
